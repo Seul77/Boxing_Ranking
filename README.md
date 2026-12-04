@@ -31,19 +31,19 @@ Se utiliza una linked list porque el registro de boxeadores crece y se reduce mi
 - MergeSort:
   - O(n log n) utilizando un arreglo auxiliar para hacer el merge.
 
-- leerBoxeadores: O(n²), ya que tiene n llamadas a add, que recorre hasta el final.
-- guardarBoxeadores: O(n²), porque se tiene un "get" dentro de un ciclo for.
-- buscarBoxeador / existeId: O(n²), ya que se tiene igualmente un "get" dentro de un ciclo for.
-- filtrarPorCategoria: O(n²), ya que se hace uso de get y add.
+- leerBoxeadores: O(n), ya que se tiene un while que lee cada linea de Datos.txt.
+- guardarBoxeadores: O(n), porque tiene un ciclo for lineal para cada cada boxeador.
+- buscarBoxeador / existeId: O(n), ya que se tiene un ciclo for para buscar el id de cada boxeador.
+- filtrarPorCategoria: O(n), ya que se tiene un ciclo for para buscar la categoria de cada boxeador.
 - opcionRanking: O(n²), porque se hace un vector temporal con get y hace uso del MergeSort.
-- add (menú): O(n²), ya que existeId es O(n²) y después add es O(n).
-- remove (menú): O(n²), ya que la búsqueda con get es O(n²) y después remove es O(n).
+- add (menú): O(n), ya que existeId es O(n) y hace uso de esa funcion para agregar el ID del boxeador.
+- remove (menú): O(n), ya que la busqueda del boxeador que desea ser eliminado se hace con un ciclo for para obtener su ID.
 
 - Hash:
   - O(n) en su peor caso si hay muchas colisiones. En este proyecto, se crea una tabla hash con pocos valores, entonces no afectará tanto el O(n).
   - Se usa el sondeo lineal en casi de colisiones, es decir, si la casilla i está ocupada, el algoritmo revisa la siguiente casilla con i + 1 % tamaño. Si se llena, debe ser vaciada completamente.
 
-Complejidad final del programa: O(n²) por las operaciones del menú.
+Complejidad final del programa: O(n).
 
 ## SICT0303B: Implementa acciones científicas 
 ### Consultas, Lectura y Escritura
