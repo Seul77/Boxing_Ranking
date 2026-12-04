@@ -3,7 +3,6 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
 using namespace std;
 
 class Boxeador{
@@ -17,7 +16,9 @@ class Boxeador{
     int KOs;
 
     public:
-    Boxeador() : id(0), nombre(""), categoria(""), peso(0.0), wins(0), losses(0), KOs(0) {}
+    //constructor del boxeador
+    Boxeador() : id(0), nombre(""), categoria(""), peso(0.0),
+                 wins(0), losses(0), KOs(0) {}
     Boxeador(int i, string n, string c, double p, int w, int l, int k){
         id = i;
         nombre = n;
@@ -27,6 +28,7 @@ class Boxeador{
         losses = l;
         KOs = k;
     }
+    //getters
 
     int getId() const { 
         return id; 
@@ -56,6 +58,7 @@ class Boxeador{
         return KOs; 
     }
 
+    // setters
     void setNombre(string n) {
         nombre = n; 
     }
@@ -80,14 +83,14 @@ class Boxeador{
         KOs = k; 
     }
 
-    double getPorcentajeKO() const {
+    double getPorcentajeKO() const { // devuelve el porcentaje de KO
             if (wins == 0){
                 return 0.0;
             }
             return (KOs * 100.0) / wins;
         }
 
-    void mostrarInfo() const {
+    void mostrarInfo() const { //muestra la informacion
         cout << "- ID: " << id 
              << " Nombre: " << nombre 
              << " Categoria: " << categoria 
