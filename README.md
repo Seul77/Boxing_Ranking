@@ -35,7 +35,7 @@ Se utiliza una linked list porque el registro de boxeadores crece y se reduce mi
 - guardarBoxeadores: O(n), porque tiene un ciclo for lineal para cada cada boxeador.
 - buscarBoxeador / existeId: O(n), ya que se tiene un ciclo for para buscar el id de cada boxeador.
 - filtrarPorCategoria: O(n), ya que se tiene un ciclo for para buscar la categoria de cada boxeador.
-- opcionRanking: O(n²), porque se hace un vector temporal con get y hace uso del MergeSort.
+- opcionRanking: O(2n), ya que se hace uso de un for para crear un vector temporal con todos los boxeadores y otro para mostrar la informacion de cada uno, ya ordenados por el MergeSort.
 - add (menú): O(n), ya que existeId es O(n) y hace uso de esa funcion para agregar el ID del boxeador.
 - remove (menú): O(n), ya que la busqueda del boxeador que desea ser eliminado se hace con un ciclo for para obtener su ID.
 
@@ -43,7 +43,7 @@ Se utiliza una linked list porque el registro de boxeadores crece y se reduce mi
   - O(n) en su peor caso si hay muchas colisiones. En este proyecto, se crea una tabla hash con pocos valores, entonces no afectará tanto el O(n).
   - Se usa el sondeo lineal en casi de colisiones, es decir, si la casilla i está ocupada, el algoritmo revisa la siguiente casilla con i + 1 % tamaño. Si se llena, debe ser vaciada completamente.
 
-Complejidad final del programa: O(n).
+Complejidad final del programa: O(2n).
 
 ## SICT0303B: Implementa acciones científicas 
 ### Consultas, Lectura y Escritura
