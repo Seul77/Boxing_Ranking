@@ -1,6 +1,6 @@
 # Boxing Ranking
 
-Una comisión de boxeo necesita clasificar, filtrar y analizar a los boxeadores registrados para programar emparejamientos justos sin revisar listas manuales. Estos se registran con:
+Una comisión de boxeo necesita clasificar, condicionar filtrar y analizar a los boxeadores registrados para programar emparejamientos justos sin revisar listas manuales. Estos se registran con:
 - ID
 - Nombre
 - Categoría
@@ -37,6 +37,10 @@ Se utiliza una linked list porque el registro de boxeadores crece y se reduce mi
 - opcionRanking: O(n²), porque se hace un vector temporal con get y hace uso del MergeSort.
 - add (menú): O(n²), ya que existeId es O(n²) y después add es O(n).
 - remove (menú): O(n²), ya que la búsqueda con get es O(n²) y después remove es O(n).
+
+- Hash:
+  - O(n) en su peor caso si hay muchas colisiones. En este proyecto, se crea una tabla hash con pocos valores, entonces no afectará tanto el O(n).
+  - Se usa el sondeo lineal en casi de colisiones, es decir, si la casilla i está ocupada, el algoritmo revisa la siguiente casilla con i + 1 % tamaño. Si se llena, debe ser vaciada completamente.
 
 Complejidad final del programa: O(n²) por las operaciones del menú.
 
