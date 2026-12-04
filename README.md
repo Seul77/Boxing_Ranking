@@ -12,6 +12,7 @@ Una comisión de boxeo necesita clasificar, condicionar filtrar y analizar a los
 ## SICT0302B: Toma decisiones 
 ### Selecciona un algoritmo de ordenamiento adecuado al problema
 Para este proyecto se utiliza el algoritmo MergeSort para ordenar la lista de boxeadores según su efectividad de KO. Se eligió este algoritmo debido a su complejidad de O(n log n) en el mejor, promedio y peor caso para que se puedan procesar grandes volúmenes de datos en menor tiempo.
+Archivo Datos.txt hecho con IA, para tener un mayor número de datos.
 
 ### Selecciona una estructura de datos adecuada al problema
 Se utiliza una linked list porque el registro de boxeadores crece y se reduce mientras corre el programa. Así, no se define un tamaño fijo del registro; pero gracias a esto, cuando el usuario quiera acceder a un dato por posicion será de complejidad O(n).
