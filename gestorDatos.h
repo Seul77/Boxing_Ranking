@@ -4,14 +4,16 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include <vector>
 #include <string>
 #include "boxeador.h"
 #include "linkedList.h"
+#include "hash.h"
 using namespace std;
 
 class GestorDatos{
     public: 
+    // recibe el archivo de Datos.txt y los pone en una lista
+    // boxeadores
     List<Boxeador> leerBoxeadores(const string& archivo) {
     List<Boxeador> boxeadores;
     ifstream file(archivo);
@@ -37,11 +39,11 @@ class GestorDatos{
         getline(ss, strK);
 
         boxeadores.add(Boxeador(
-                stoi(strId),
-                nombre,
+                stoi(strId), //convierte el ID en un entero
+                nombre, //esto lo deja como string
                 categoria,
-                stod(strPeso),
-                stoi(strW),
+                stod(strPeso), //convierte el peso en flotante
+                stoi(strW), 
                 stoi(strL),
                 stoi(strK)
             ));
@@ -51,7 +53,9 @@ class GestorDatos{
     }
 
 
-void guardarBoxeadores(const string& archivo, const List<Boxeador>& lista){
+// guarda los cambios realizados en el archivo Datos.txt
+void guardarBoxeadores(const string& archivo,
+                       const List<Boxeador>& lista){
     ofstream file(archivo);
 
     if (!file.is_open()){
@@ -73,7 +77,10 @@ void guardarBoxeadores(const string& archivo, const List<Boxeador>& lista){
         cout << "Datos guardados en " << archivo << endl;
     }
 
-bool buscarBoxeador(List<Boxeador>& lista, int idBuscado, Boxeador& resultado) {
+// busca en la lista con boxeadores el boxeador con el id que se
+// recibe como parametro
+bool buscarBoxeador(List<Boxeador>& lista, int idBuscado,
+                    Boxeador& resultado) {
         for (int i = 0; i < lista.length(); i++) {
             Boxeador b = lista.get(i);
             if (b.getId() == idBuscado) {
@@ -84,6 +91,8 @@ bool buscarBoxeador(List<Boxeador>& lista, int idBuscado, Boxeador& resultado) {
         return false;
     }
 
+// devuelve true si existe el ID del boxeador que se consulto, y
+// flase si no existe el id en el archivo Datos.txt
 bool existeId(List<Boxeador>& lista, int idBuscado) {
     for (int i = 0; i < lista.length(); i++) {
         if (lista.get(i).getId() == idBuscado) {
@@ -93,7 +102,11 @@ bool existeId(List<Boxeador>& lista, int idBuscado) {
     return false; 
 }
 
-List<Boxeador> filtrarPorCategoria(const List<Boxeador>& lista, const string& categoriaBuscada) {
+// recibe la lista y la categoria que se desea filtrar, despues
+// busca todos los resultados que esten en su misma categoria y
+// los devuelve
+List<Boxeador> filtrarPorCategoria(const List<Boxeador>& lista,
+                                   const string& categoriaBuscada) {
     List<Boxeador> resultado;
         for (int i = 0; i < lista.length(); i++) {
             Boxeador b = lista.get(i);
@@ -103,6 +116,8 @@ List<Boxeador> filtrarPorCategoria(const List<Boxeador>& lista, const string& ca
         }
         return resultado;
     }
+
+
 };
 
 #endif
