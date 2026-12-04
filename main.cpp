@@ -7,12 +7,21 @@
 #include "sorts.h"
 #include "gestorDatos.h"
 #include "linkedList.h"
+#include "hash.h"
 
 using namespace std;
 
 const string archivo = "Datos.txt";
 
-void menu() {
+unsigned int hashForm(const string s) { // formula para el hash
+    unsigned int acum = 0;
+    for (unsigned int i = 0; i < s.size(); i++) {
+        acum += (int) s[i];
+    }
+    return acum;
+}
+
+void menu() { // Despliega las opciones que se pueden realizar
     cout << "\nBoxing Ranking" << endl;
     cout << "1. Ranking por % de KO" << endl;
     cout << "2. Buscar por ID" << endl;
@@ -20,9 +29,14 @@ void menu() {
     cout << "4. Agregar boxeador" << endl;
     cout << "5. Eliminar boxeador" << endl;
     cout << "6. Guardar cambios" << endl;
+    cout << "7. Agregar un boxeador a la lista de boxeadores "
+         << "condicionados" << endl;
+    cout << "8. Ver lista de boxeadores condicionados" << endl;
     cout << "0. Salir" << endl;
 }
 
+// Ordenar boxeadores por % de KO, recibiendo la lista de
+// boxeadores
 void opcionRanking(const List<Boxeador>& boxeadores) {
     vector<Boxeador> temp;
     for (int i = 0; i < boxeadores.length(); i++) {
@@ -38,11 +52,12 @@ void opcionRanking(const List<Boxeador>& boxeadores) {
     }
 }
 
+// Busca boxeador por ID, recibiendo la lista de boxeadores y
+// busca por ID usando el gestor de datos
 void buscID(List<Boxeador>& boxeadores, GestorDatos& gestor) {
     int id;
     cout << "ID a buscar: ";
     cin >> id;
-    cin.ignore();
  
     Boxeador bEncontrado;
     if (gestor.buscarBoxeador(boxeadores, id, bEncontrado)) {
@@ -53,12 +68,17 @@ void buscID(List<Boxeador>& boxeadores, GestorDatos& gestor) {
     }
 }
 
-void filtCat(const List<Boxeador>& boxeadores, GestorDatos& gestor) {
+// Filtra boxeadores por categoría, recibiendo la lista de
+// boxeadores y los filtra usando su categoria obtenida en el
+// gestor de datos
+void filtCat(const List<Boxeador>& boxeadores,
+             GestorDatos& gestor) {
     string categoria;
     cout << "Categoria (Pesado, Supermediano, etc): ";
     getline(cin, categoria);
  
-    List<Boxeador> resultado = gestor.filtrarPorCategoria(boxeadores, categoria);
+    List<Boxeador> resultado =
+        gestor.filtrarPorCategoria(boxeadores, categoria);
     if (resultado.empty()) {
         cout << "No hay boxeadores en esa categoria" << endl;
         return;
@@ -68,6 +88,9 @@ void filtCat(const List<Boxeador>& boxeadores, GestorDatos& gestor) {
     }
 }
 
+// Agrega boxeadores a la lista general, recibiendo la lista de
+// boxeadores y usa el gestor por si el ID que se inserte ya esta
+// en uso
 bool add(List<Boxeador>& boxeadores, GestorDatos& gestor) {
     int id, wins, losses, kos;
     string nombre, categoria;
@@ -118,21 +141,24 @@ bool add(List<Boxeador>& boxeadores, GestorDatos& gestor) {
     cout << "Victorias por KO: ";
     cin >> kos;
     while (kos < 0 || kos > wins) {
-        cout << "Las victorias por KO no pueden ser mayores al numero de victorias ni un numero negativo: ";
+        cout << "Las victorias por KO no pueden ser mayores al "
+             << "numero de victorias ni un numero negativo: ";
         cin >> kos;
     }
     cin.ignore();
     
-    boxeadores.add(Boxeador(id, nombre, categoria, peso, wins, losses, kos));
+    boxeadores.add(
+        Boxeador(id, nombre, categoria, peso, wins, losses, kos));
     cout << "Boxeador agregado" << endl;
     return true;
 }
 
+// Elimina un boxeador de la lista general, y recibe la lista
+// de boxeadores
 bool remove(List<Boxeador>& boxeadores) {
     int id;
     cout << "ID a eliminar: ";
     cin >> id;
-    cin.ignore();
  
     for (int i = 0; i < boxeadores.length(); i++) {
         Boxeador b = boxeadores.get(i);
@@ -156,9 +182,112 @@ bool remove(List<Boxeador>& boxeadores) {
     return false;
 }
 
+// Agrega un boxeador a la lista de condicionados. Recibe la
+// lista de boxeadores, el gestor de datops y la tabla hash vacia
+// construida en el main
+bool agregarCondicionado(List<Boxeador>& boxeadores,
+                         GestorDatos& gestor,
+                         HashTable<string, int>& hash){
+    cout << "Boxeadores condicionados actuales: " << endl;
+    cout << hash.toString();
+    if (hash.full()){
+        cout << "Lista llena, desea eliminar los nombres de la "
+             << "lista? (s/n)" << endl;
+        string r;
+        getline(cin, r);
+                while (r != "s" && r != "n") {
+                    cout << "Escribe 's' o 'n': ";
+                    getline(cin, r);
+                }
+        if (r=="s"){
+            hash.clear();
+            cout << hash.toString();
+            return true;
+        }
+        else{
+            cout << "Cancelado" << endl;
+            return false;
+        }
+    }
+        cout << "Ingrese el ID del boxeador que desea "
+             << "condicionar: " << endl;
+        int id;
+        cin >> id;
+        Boxeador b;
+        if (!gestor.buscarBoxeador(boxeadores, id, b)){
+            cout << "No existe un boxeador con ID " << id << endl;
+            return false;
+        }
+        cout << "Desea condicionar al boxeador con ID " << b.getId()
+             << " " << b.getNombre() << "? (s/n)" << endl;
+        string r;
+        getline(cin, r);
+                while (r != "s" && r != "n") {
+                    cout << "Escribe 's' o 'n': ";
+                    getline(cin, r);
+                }
+        if (r=="s"){
+            hash.put(b.getNombre(), b.getId());
+            cout << "Boxeador " << b.getNombre()
+                 << " agregado correctamente a la lista: " << endl;
+            cout << hash.toString();
+            return true;
+        }
+        else{
+            cout << "Cancelado, lista actual: " << endl;
+            cout << hash.toString();
+            return false;
+        }  
+}
+
+// Muestra la lista de boxeadores condicionados, y busca uno en
+// específico por id si el usuario lo requiere. Recibe la lista de
+// boxeadores, el gestor de datos y la tabla hash con o sin datos
+bool verCondicionados(List<Boxeador>& boxeadores,
+                      GestorDatos& gestor,
+                      HashTable<string, int>& hash){
+    cout << hash.toString();
+    cout << "Desea buscar un boxeador en especifico? (s/n): " << endl;
+    string r;
+        getline(cin, r);
+                while (r != "s" && r != "n") {
+                    cout << "Escribe 's' o 'n': ";
+                    getline(cin, r);
+                }
+        if (r=="s"){
+            cout << "Ingrese el ID del boxeador que desea "
+                 << "consultar: " << endl;
+            int id;
+            cin >> id;
+            Boxeador b;
+            if (!gestor.buscarBoxeador(boxeadores, id, b)){
+                cout << "No existe un boxeador con ID " << id << endl;
+                return false;
+            }
+            else if (!hash.contains(b.getNombre())){
+                cout << "El boxeador " << b.getNombre()
+                     << " de ID " << b.getId() << " "
+                     << "NO esta condicionado." << endl;
+                return false;
+            }
+            else if (hash.contains(b.getNombre())){
+                cout << b.getNombre()
+                     << " esta condicionado. Informacion: " << endl;
+                b.mostrarInfo();
+                return true;
+            }
+        }
+        else{
+            cout << "Cancelado" << endl;
+            return false;
+        }
+}
+
 int main() {
     GestorDatos gestor;
     List<Boxeador> boxeadores = gestor.leerBoxeadores(archivo);
+    HashTable<string, int> hash(10, string("vacio"), hashForm);
+
     if (boxeadores.empty()) {
         return 1;
     }
@@ -169,21 +298,28 @@ int main() {
         cout << "Elige una opcion: ";
         cin >> opcion;
 
-        while (opcion < 0 || opcion > 6) {
-            cout << "Opcion no valida, elige entre 0 y 6: ";
+        while (opcion < 0 || opcion > 8) {
+            cout << "Opcion no valida, elige entre 0 y 8: ";
             cin >> opcion;
         }
         cin.ignore();
  
         switch (opcion) {
-            case 1: opcionRanking(boxeadores); break;
-            case 2: buscID(boxeadores, gestor); break;
-            case 3: filtCat(boxeadores, gestor); break;
-            case 4: add(boxeadores,gestor); break;
-            case 5: remove(boxeadores); break;
-            case 6: gestor.guardarBoxeadores(archivo, boxeadores); break;
-            case 0: cout << "..." << endl;
-            break;
+            case 1: opcionRanking(boxeadores); break; // Ordenados por %
+            case 2: buscID(boxeadores, gestor); break; // Buscar
+            case 3: filtCat(boxeadores, gestor); break; // Filtrar
+            case 4: add(boxeadores,gestor); break; // Agregar
+            case 5: remove(boxeadores); break; // Quitar
+            case 6:
+                gestor.guardarBoxeadores(archivo, boxeadores);
+                break; // Guardar
+            case 7:
+                agregarCondicionado(boxeadores, gestor, hash);
+                break; // Condicionar
+            case 8:
+                verCondicionados(boxeadores, gestor, hash);
+                break; // Ver condicionados
+            case 0: cout << "..." << endl; break; // Salir
         }
     }
 }
