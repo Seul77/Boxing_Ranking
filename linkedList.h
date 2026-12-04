@@ -1,8 +1,6 @@
 #ifndef LINKEDLIST_H_
 #define LINKEDLIST_H_
 
-#include <string>
-#include <sstream>
 
 template <class T> class List;
 
